@@ -93,3 +93,13 @@ Scenarios look names up in their own resource, then kora_qa's `tests/qa.lua`;
 
 `test/run.sh` — syntax-checks every Lua file and runs the plain-Lua smoke tests
 (uses kora_lib's `test/harness.lua` + `test/mocks.lua`; `KORA_LIB_TEST` overrides the path).
+
+## Install
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+2. Make sure its dependencies start first: `kora_lib`, `kora_core`.
+3. Add `ensure kora_qa` to your `server.cfg`.
+
+## Configuration
+
+Settings live in `config.lua`. Debug output is off by default.
