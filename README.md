@@ -91,7 +91,7 @@ Scenarios look names up in their own resource, then kora_qa's `tests/qa.lua`;
 
 ## Tests
 
-`test/run.sh` — syntax-checks every Lua file and runs the plain-Lua smoke tests
+`.workspace/test/run.sh` — syntax-checks every Lua file and runs the plain-Lua smoke tests
 (uses kora_lib's `harness.lua` + `mocks.lua` from its `.workspace/test/`, or `test/` in older checkouts; `KORA_LIB_TEST` overrides the path).
 
 ## Install
