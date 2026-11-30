@@ -4,7 +4,7 @@
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
 local root = scriptDir .. '../../'
 local koraLib = os.getenv('KORA_LIB_DIR') or (root .. '../../[pre]/kora_lib/')
-package.path = koraLib .. 'test/?.lua;' .. package.path
+package.path = dofile(scriptDir .. '../kora_test_path.lua')(koraLib) .. '?.lua;' .. package.path
 
 local h = require('harness')
 local mocks = require('mocks')
