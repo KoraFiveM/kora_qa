@@ -5,7 +5,7 @@
 local M = {}
 
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
-local root = scriptDir .. '../'
+local root = scriptDir .. '../../'
 M.root = root
 local koraLibTest = os.getenv('KORA_LIB_TEST') or dofile(scriptDir .. 'kora_test_path.lua')(root .. '../../[pre]/kora_lib/')
 package.path = koraLibTest .. '?.lua;' .. scriptDir .. '?.lua;' .. package.path

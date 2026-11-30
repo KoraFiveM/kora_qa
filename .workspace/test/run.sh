@@ -3,7 +3,7 @@
 # and syntax-checks every Lua file. Needs lua5.4/luac5.4 (override with LUA/LUAC).
 set -uo pipefail
 dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-root="$dir/.."
+root="$dir/../.."
 lua_bin="${LUA:-lua5.4}"
 luac_bin="${LUAC:-luac5.4}"
 status=0
@@ -20,6 +20,6 @@ for file in "$dir"/smoke/*.lua; do
     echo
 done
 echo "== no_raw_print =="
-(cd "$root" && "$lua_bin" test/no_raw_print.lua) || status=1
+(cd "$root" && "$lua_bin" .workspace/test/no_raw_print.lua) || status=1
 
 exit "$status"

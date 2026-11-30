@@ -2,7 +2,7 @@
 -- (modules/nui/client.lua), so a malformed block/action fails here instead of
 -- in game.
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
-local root = scriptDir .. '../../'
+local root = scriptDir .. '../../../'
 local koraLib = os.getenv('KORA_LIB_DIR') or (root .. '../../[pre]/kora_lib/')
 package.path = dofile(scriptDir .. '../kora_test_path.lua')(koraLib) .. '?.lua;' .. package.path
 

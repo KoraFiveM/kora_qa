@@ -1,7 +1,7 @@
 -- Behavioural check: kora_qa diagnostics go through Kora.logging (spy), not print.
--- Plain Lua, run from the resource root: lua5.4 test/smoke/logging.lua
+-- Plain Lua, run from the resource root: lua5.4 .workspace/test/smoke/logging.lua
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
-local root = scriptDir .. '../../'
+local root = scriptDir .. '../../../'
 
 local logged = {}
 Kora = { logging = setmetatable({}, { __index = function(_, level)
