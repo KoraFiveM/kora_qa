@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs kora_qa's plain-Lua smoke tests (kora_lib's test/harness.lua + mocks.lua)
+# Runs kora_qa's plain-Lua smoke tests (kora_lib's harness.lua + mocks.lua)
 # and syntax-checks every Lua file. Needs lua5.4/luac5.4 (override with LUA/LUAC).
 set -uo pipefail
 dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

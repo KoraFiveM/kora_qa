@@ -1,13 +1,13 @@
 -- Loads kora_qa's server realm under plain Lua with kora_lib's harness and
 -- mocks plus a small fake game (players, inventory, money, jobs, entities).
--- KORA_LIB_TEST overrides where kora_lib's test/ folder lives.
+-- KORA_LIB_TEST overrides where kora_lib's test folder lives (.workspace/test/, or test/ in older checkouts).
 
 local M = {}
 
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
 local root = scriptDir .. '../'
 M.root = root
-local koraLibTest = os.getenv('KORA_LIB_TEST') or (root .. '../../[pre]/kora_lib/test/')
+local koraLibTest = os.getenv('KORA_LIB_TEST') or dofile(scriptDir .. 'kora_test_path.lua')(root .. '../../[pre]/kora_lib/')
 package.path = koraLibTest .. '?.lua;' .. scriptDir .. '?.lua;' .. package.path
 
 M.harness = require('harness')
