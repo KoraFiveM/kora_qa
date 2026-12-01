@@ -1,4 +1,4 @@
--- kora_qa's shared aliases. Every resource may ship its own tests/qa.lua; a
+-- kora_qa's shared aliases. Every resource may ship its own .workspace/qa/qa.lua; a
 -- scenario looks names up in its own resource first, then here, and
 -- "resource:name" picks another resource's alias explicitly.
 --

@@ -273,7 +273,7 @@
     "side": "both",
     "resource": "kora_qa",
     "priority": 0,
-    "description": "Teleports me to a named location from tests/qa.lua; I am returned after the run.",
+    "description": "Teleports me to a named location from .workspace/qa/qa.lua; I am returned after the run.",
     "args": [
       {
         "name": "location",
@@ -711,7 +711,7 @@
     "side": "server",
     "resource": "kora_qa",
     "priority": 0,
-    "description": "Runs a named composite fixture from the resource's tests/qa.lua.",
+    "description": "Runs a named composite fixture from the resource's .workspace/qa/qa.lua.",
     "args": [
       {
         "name": "fixture",

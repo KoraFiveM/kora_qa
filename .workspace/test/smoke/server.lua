@@ -1,4 +1,4 @@
--- Server realm: step implementations bound to the catalog, tests/qa.lua sandbox,
+-- Server realm: step implementations bound to the catalog, .workspace/qa/qa.lua sandbox,
 -- run lifecycle with undo, caps re-validated at execute, report builder, ctl
 -- handler and the offline queue.
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
@@ -28,7 +28,7 @@ h.test('every built-in step has an implementation and undo where it promises one
     end
 end)
 
-h.test('tests/qa.lua runs with no globals and an instruction budget', function()
+h.test('.workspace/qa/qa.lua runs with no globals and an instruction budget', function()
     local result = Reg.sandboxLoad('return { print = print, os = os, exports = exports, n = 1 }', '=t')
     h.assertEqual(result.n, 1, 'plain tables come back')
     h.assertEqual(result.print, nil, 'no print')
@@ -52,7 +52,7 @@ h.test('alias cleaning keeps valid entries and drops bad ones', function()
     h.assertTrue(clean.vehicles.car == 'sultan' and not clean.vehicles.bad, 'vehicles filtered')
     h.assertTrue(clean.fixtures.good and not clean.fixtures.bad, 'fixtures filtered')
     h.assertEqual(#warnings, 3, 'each bad entry warned')
-    h.assertTrue(Reg.loadAliasesFor('kora_qa'), "kora_qa's own tests/qa.lua loads")
+    h.assertTrue(Reg.loadAliasesFor('kora_qa'), "kora_qa's own .workspace/qa/qa.lua loads")
     h.assertTrue(QA.aliases.kora_qa.fixtures.picnic ~= nil, 'picnic fixture present')
     local panel = Reg.aliasesForPanel().kora_qa
     h.assertEqual(panel.fixtures[1], 'picnic', 'fixtures posted as names only')
