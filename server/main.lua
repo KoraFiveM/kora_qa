@@ -323,7 +323,7 @@ end)
 
 AddEventHandler('onResourceStart', function(resource)
     if resource == U.RESOURCE or not U.enabled() then return end
-    -- A resource (re)started: its tests/qa.lua may have changed.
+    -- A resource (re)started: its .workspace/qa/qa.lua may have changed.
     SetTimeout(1500, function()
         if Reg.loadAliasesFor(resource) then Reg.post() end
     end)

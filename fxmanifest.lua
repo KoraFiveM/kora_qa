@@ -10,8 +10,8 @@ description 'In-game Gherkin test runner for the QA panel (replaces kora_lib-pla
 dependency 'kora_lib'
 dependency 'kora_core'
 
--- This resource ships its own example scenario (see tests/self.feature).
-qa_feature 'tests/*.feature'
+-- This resource ships its own example scenario (see .workspace/qa/self.feature).
+qa_feature '.workspace/qa/*.feature'
 
 shared_scripts {
     '@kora_lib/init.lua',

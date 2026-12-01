@@ -33,8 +33,8 @@ time/weather, position).
 
 ## Writing scenarios
 
-`<resource>/tests/*.feature`, opted in with `qa_feature 'tests/*.feature'` in
-the fxmanifest. The step library is `shared/steps.json` (id, pattern, kind,
+`<resource>/.workspace/qa/*.feature`, opted in with `qa_feature '.workspace/qa/*.feature'` in
+the fxmanifest. Resources still using `tests/` keep working: the loader reads `.workspace/qa/` first and falls back to `tests/`. The step library is `shared/steps.json` (id, pattern, kind,
 args with caps, example). Anything the library can't express: `When I manually: …`
 / `Then I confirm: …`.
 
@@ -53,10 +53,10 @@ Real AppShell app ids and menu titles (static scan of every resource) are in
 and `a menu titled "<title>" opens` (e.g. MDT `qbmdt:terminal`, job roster `qbmultijob:roster`).
 
 Places ("the fishing zone", "the crypto exchange", "the police duty point"): add a location
-alias with a radius to that resource's `tests/qa.lua` and use `I am at "<alias>"` (setup),
+alias with a radius to that resource's `.workspace/qa/qa.lua` and use `I am at "<alias>"` (setup),
 `I go to "<alias>"` (observed) or `I should be at "<alias>"` (check).
 
-Aliases: `<resource>/tests/qa.lua` returns plain tables (sandboxed, no globals):
+Aliases: `<resource>/.workspace/qa/qa.lua` (or legacy `tests/qa.lua`) returns plain tables (sandboxed, no globals):
 
 ```lua
 return {
@@ -66,7 +66,7 @@ return {
 }
 ```
 
-Scenarios look names up in their own resource, then kora_qa's `tests/qa.lua`;
+Scenarios look names up in their own resource, then kora_qa's `.workspace/qa/qa.lua`;
 `"resource:name"` is explicit.
 
 ## Hooks

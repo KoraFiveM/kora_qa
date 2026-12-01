@@ -1,4 +1,4 @@
--- Step registry, per-resource aliases (tests/qa.lua), scenario cache and
+-- Step registry, per-resource aliases (.workspace/qa/qa.lua), scenario cache and
 -- tester access.
 
 QA.registry = {}
@@ -21,13 +21,13 @@ QA.catalog = loadBuiltins()
 -- Steps registered by other resources: id -> { def, owner }.
 local external = {}
 
--- --- aliases (tests/qa.lua) ------------------------------------------------------
+-- --- aliases (.workspace/qa/qa.lua) ------------------------------------------------------
 
 QA.aliases = {}
 
 local INSTRUCTION_LIMIT = 2000000
 
----Runs a tests/qa.lua chunk with no globals at all and an instruction budget.
+---Runs a qa.lua chunk with no globals at all and an instruction budget.
 ---@return table|nil result, string|nil err
 function Reg.sandboxLoad(source, chunkName)
     local env = {}
@@ -35,12 +35,12 @@ function Reg.sandboxLoad(source, chunkName)
     if not chunk then return nil, err end
     local hooked = type(debug) == 'table' and type(debug.sethook) == 'function'
     if hooked then
-        debug.sethook(function() error('tests/qa.lua took too long', 2) end, '', INSTRUCTION_LIMIT)
+        debug.sethook(function() error('qa.lua took too long', 2) end, '', INSTRUCTION_LIMIT)
     end
     local ok, result = pcall(chunk)
     if hooked then debug.sethook() end
     if not ok then return nil, tostring(result) end
-    if type(result) ~= 'table' then return nil, 'tests/qa.lua must return a table' end
+    if type(result) ~= 'table' then return nil, 'qa.lua must return a table' end
     return result
 end
 
@@ -58,7 +58,7 @@ local function cleanModelGroup(group, warn)
     return out
 end
 
----Validates the table a tests/qa.lua returned. Returns the cleaned alias set.
+---Validates the table a qa.lua returned. Returns the cleaned alias set.
 function Reg.cleanAliases(raw, warn)
     warn = warn or function() end
     local out = { locations = {}, vehicles = {}, peds = {}, props = {}, fixtures = {} }
@@ -93,19 +93,25 @@ function Reg.cleanAliases(raw, warn)
 end
 
 function Reg.loadAliasesFor(resource)
-    local source = LoadResourceFile(resource, 'tests/qa.lua')
+    -- .workspace/qa/ first, legacy tests/ second: at most two reads per resource.
+    local path = '.workspace/qa/qa.lua'
+    local source = LoadResourceFile(resource, path)
+    if not source then
+        path = 'tests/qa.lua'
+        source = LoadResourceFile(resource, path)
+    end
     if not source then
         QA.aliases[resource] = nil
         return false
     end
-    local raw, err = Reg.sandboxLoad(source, ('@@%s/tests/qa.lua'):format(resource))
+    local raw, err = Reg.sandboxLoad(source, ('@@%s/%s'):format(resource, path))
     if not raw then
-        U.log('error', 'registry.alias_file_failed', 'Resource tests/qa.lua failed to load', { resource = resource, error = tostring(err) })
+        U.log('error', 'registry.alias_file_failed', 'Resource alias file failed to load', { resource = resource, path = path, error = tostring(err) })
         QA.aliases[resource] = nil
         return false
     end
     QA.aliases[resource] = Reg.cleanAliases(raw, function(message)
-        U.log('error', 'registry.alias_file_errored', 'Resource tests/qa.lua errored', { resource = resource, error = tostring(message) })
+        U.log('error', 'registry.alias_file_errored', 'Resource alias file errored', { resource = resource, path = path, error = tostring(message) })
     end)
     return true
 end
